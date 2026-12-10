@@ -1,0 +1,36 @@
+{
+  "projects": [
+    {
+      "name": "Developer Onboarding",
+      "owner": "Mona Patel",
+      "status": "On track",
+      "recentActivity": "Published the refreshed setup guide and cut first-run time.",
+      "priority": "High",
+      "summary": "Help new contributors get a working development environment and make their first change with confidence."
+    },
+    {
+      "name": "Community Docs Refresh",
+      "owner": "Jordan Lee",
+      "status": "At risk",
+      "recentActivity": "Review is waiting on feedback from the documentation group.",
+      "priority": "Medium",
+      "summary": "Make the most-used community guides easier to find, scan, and keep up to date."
+    },
+    {
+      "name": "Release Readiness",
+      "owner": "Alex Chen",
+      "status": "Blocked",
+      "recentActivity": "The release checklist is ready; a dependency fix is still outstanding.",
+      "priority": "High",
+      "summary": "Bring release requirements, owners, and outstanding risks together in one dependable checklist."
+    },
+    {
+      "name": "Accessibility Improvements",
+      "owner": "Sam Rivera",
+      "status": "On track",
+      "recentActivity": "Keyboard navigation fixes passed the latest review.",
+      "priority": "Low",
+      "summary": "Improve keyboard and screen-reader experiences across the contributor tools."
+    }
+  ]
+}

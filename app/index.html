@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A quick overview of project ownership, status, activity, and priority.">
+    <title>Project Pulse</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="dashboard">
+      <header class="dashboard-header">
+        <div>
+          <h1>Project Pulse</h1>
+          <p class="dashboard-subtitle">A clear view of what teams are building and what needs attention.</p>
+        </div>
+      </header>
+      <section aria-label="Projects">
+        <div id="project-list" class="project-grid" aria-live="polite">
+          <p class="loading" role="status">Loading projects…</p>
+        </div>
+      </section>
+    </main>
+    <script>
+      const projectList = document.querySelector("#project-list");
+
+      function addDetail(list, label, value, className) {
+        const row = document.createElement("div");
+        row.className = "project-meta-row";
+
+        const term = document.createElement("dt");
+        term.textContent = label;
+        const detail = document.createElement("dd");
+        detail.textContent = value;
+        if (className) detail.className = className;
+
+        row.append(term, detail);
+        list.append(row);
+      }
+
+      function makeProjectCard(project) {
+        const card = document.createElement("article");
+        card.className = "project-card";
+
+        const heading = document.createElement("div");
+        heading.className = "project-card-header";
+        const title = document.createElement("h2");
+        title.textContent = project.name;
+
+        const status = document.createElement("span");
+        const statusClass = {
+          "On track": "status-on-track",
+          "At risk": "status-at-risk",
+          Blocked: "status-blocked"
+        }[project.status] || "";
+        status.className = `status ${statusClass}`;
+        status.textContent = project.status;
+        status.setAttribute("aria-label", `Status: ${project.status}`);
+        heading.append(title, status);
+
+        const summary = document.createElement("p");
+        summary.className = "project-summary";
+        summary.textContent = project.summary || "";
+
+        const details = document.createElement("dl");
+        details.className = "project-meta";
+        addDetail(details, "Owner", project.owner, "project-owner");
+        addDetail(details, "Recent activity", project.recentActivity, "recent-activity");
+
+        const priorityClass = {
+          High: "priority-high",
+          Medium: "priority-medium",
+          Low: "priority-low"
+        }[project.priority] || "";
+        addDetail(details, "Priority", project.priority, `priority ${priorityClass}`);
+
+        card.append(heading, summary, details);
+        return card;
+      }
+
+      async function loadProjects() {
+        try {
+          const response = await fetch("project-data.json");
+          if (!response.ok) throw new Error("Project data could not be loaded.");
+          const data = await response.json();
+          if (!Array.isArray(data.projects)) throw new Error("Project data is not in the expected format.");
+
+          projectList.replaceChildren();
+          if (data.projects.length === 0) {
+            const emptyState = document.createElement("p");
+            emptyState.className = "loading";
+            emptyState.textContent = "No projects to display yet.";
+            projectList.append(emptyState);
+            return;
+          }
+          projectList.append(...data.projects.map(makeProjectCard));
+        } catch {
+          const error = document.createElement("p");
+          error.className = "error";
+          error.setAttribute("role", "alert");
+          error.textContent = "Projects could not be loaded. Please try again later.";
+          projectList.replaceChildren(error);
+        }
+      }
+
+      loadProjects();
+    </script>
+  </body>
+</html>
